@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import WavyDivider from '../components/WavyDivider.astro';
+
+const freelanceEmail = 'maddietavdev@gmail.com';
+
+const services = ['Landing pages', 'Small interactive apps', 'Internal dashboards'];
+const notAFit = ['E-commerce', 'Payment processing', 'Highly complex builds'];
+---
+
+<Layout title="Freelance - Maddie Tavares">
+	<PageHeader
+		title="Freelance"
+		lede="Need a small site or tool built with care? I take on a limited number of freelance projects."
+	/>
+
+	<div class="freelance-content">
+		<div class="fit-grid">
+			<section class="panel postcard" aria-labelledby="services-heading">
+				<h2 id="services-heading">What I build</h2>
+				<ul>
+					{services.map((service) => <li>{service}</li>)}
+				</ul>
+			</section>
+
+			<section class="panel postcard" aria-labelledby="not-a-fit-heading">
+				<h2 id="not-a-fit-heading">Not a fit</h2>
+				<ul>
+					{notAFit.map((item) => <li>{item}</li>)}
+				</ul>
+			</section>
+		</div>
+
+		<p class="note">
+			Not sure which side your idea falls on? Ask! (I reserve the right to decline any project proposal.)
+		</p>
+
+		<section class="details" aria-labelledby="hours-heading">
+			<h2 id="hours-heading">Freelance Hours</h2>
+			<p>Monday-Thursday, 10am-4pm ET (subject to change).</p>
+		</section>
+
+		<section class="details" aria-labelledby="ai-heading">
+			<h2 id="ai-heading">How I use AI with client work</h2>
+			<p>
+				I only use AI tools on your project with your approval. If you'd prefer a no-AI approach,
+				I'm happy to build it entirely by hand (with the MDN documentation open in a browser tab).
+			</p>
+			<p>Either way, everything gets my personal review before delivery.</p>
+		</section>
+
+		{/* Client testimonials go here once collected (Phase 4 of the improvement plan). */}
+	</div>
+
+	<WavyDivider />
+
+	<section aria-labelledby="inquiry-heading">
+		<div class="freelance-content">
+			<h2 id="inquiry-heading">Tell me about your project</h2>
+		</div>
+
+		<ContactForm subject="Freelance inquiry from maddietavares.dev" />
+
+		<div class="freelance-content">
+			<p>Form not working? Email me directly at <a href={`mailto:${freelanceEmail}`}>{freelanceEmail}</a></p>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.freelance-content {
+		width: var(--page-content-width);
+		margin: 0 0 0 auto;
+		text-align: center;
+	}
+
+	.fit-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+		width: 75%;
+		margin: 0 auto var(--space-3);
+	}
+
+	.panel {
+		padding: var(--space-3);
+	}
+
+	.panel h2,
+	.details h2 {
+		font-size: 1.8rem;
+	}
+
+	.panel ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.note,
+	.details {
+		width: 70%;
+		margin: 0 auto var(--space-4);
+	}
+
+	.note {
+		font-size: 0.9rem;
+		color: var(--color-text-muted);
+	}
+
+	.freelance-content + :global(.contact-container) {
+		margin-bottom: var(--space-3);
+	}
+
+	@media (max-width: 860px) {
+		.freelance-content {
+			width: 100%;
+			margin: 0 auto;
+		}
+
+		.fit-grid {
+			grid-template-columns: 1fr;
+			width: 90%;
+		}
+
+		.note,
+		.details {
+			width: 90%;
+		}
+	}
+</style>

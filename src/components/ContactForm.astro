@@ -1,8 +1,14 @@
 ---
+interface Props {
+    subject?: string;
+}
+
+const { subject } = Astro.props;
 ---
 <div class="contact-container">
 <form class="contact-form postcard" action="https://formspree.io/f/mljelrqk" method="POST">
-    
+    {subject && <input type="hidden" name="_subject" value={subject} />}
+
     <div class="field">
         <label for="name">Name *</label>
         <input type="text" id="name" name="name" maxlength="100" required autocomplete="name" />

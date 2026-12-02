@@ -16,12 +16,8 @@ import ContactForm from '../components/ContactForm.astro';
 		<p>Form not working? Email me directly at <a href="mailto:maddietavdev@gmail.com">maddietavdev@gmail.com</a></p>
 	</section>
 
-	<section class="working-hours" aria-label="Working hours">
-		<p>My working hours are (as of right now) 10am-4pm EST, Monday-Thursday. Subject to change without notice.</p>
-		<p>Projects I feel comfortable taking on include simple landing pages, small interactive apps and internal dashboards. I will not accept 
-			any projects involving e-commerce, payment authorization, or anything else involving major complexities. If you 
-			have an idea and are in doubt what catgory it falls into - ask! (I reserve the right to decline any project proposal.)
-		</p>
+	<section class="freelance-pointer" aria-label="Freelance projects">
+		<p>Have a freelance project? See what I take on over on the <a href="/freelance">Freelance page</a>.</p>
 	</section>
 
 	<section class="elsewhere" aria-label="Find me elsewhere">
@@ -34,15 +30,14 @@ import ContactForm from '../components/ContactForm.astro';
 </Layout>
 
 <style>
-	.working-hours {
+	.freelance-pointer {
 		width: var(--page-content-width);
 		margin: var(--space-2) 0 0 auto;
 		text-align: center;
 	}
 
-	.working-hours p {
+	.freelance-pointer p {
 		width: 70%;
-		font-size: 12px;
 		margin: 0 auto var(--space-1) auto;
 	}
 
@@ -80,12 +75,12 @@ import ContactForm from '../components/ContactForm.astro';
 	}
 
 	@media (max-width: 860px) {
-		.working-hours, .elsewhere, .mail {
+		.freelance-pointer, .elsewhere, .mail {
 			width: 100%;
 			margin: 0 auto;
 		}
 
-		.working-hours p, .mail p {
+		.freelance-pointer p, .mail p {
 			width: 90%;
 		}
 	}
