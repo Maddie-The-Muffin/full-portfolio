@@ -6,6 +6,7 @@ year: 2026
 order: 5
 image: "../../assets/maddie-portfolio.png"
 imageAlt: "A thumbnail of the home page from this very site!"
+liveUrl: "https://www.maddietavares.dev/"
 repoUrl: "https://github.com/Maddie-The-Muffin/full-portfolio"
 ---
 
