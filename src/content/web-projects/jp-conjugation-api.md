@@ -1,5 +1,5 @@
 ---
-title: "Japanese Conjugation API"
+title: "Japanese Conjugation API (WIP)"
 summary: "An API where users can query a database of common Japanese verbs and receive a JSON object containing that verb's information (spelling, definition, verb type) as well as its conjugations."
 tags: ["Express.js", "TypeScript", "Vitest", "PostgreSQL"]
 year: 2026
@@ -20,4 +20,4 @@ N/A - still a WIP
 
 ## What went wrong
 
-N/A = still a WIP
+N/A - still a WIP
