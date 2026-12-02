@@ -3,7 +3,7 @@ title: "Japanese Conjugation API"
 summary: "An API where users can query a database of common Japanese verbs and receive a JSON object containing that verb's information (spelling, definition, verb type) as well as its conjugations."
 tags: ["Express.js", "TypeScript", "Vitest", "PostgreSQL"]
 year: 2026
-order: 1
+order: 4
 repoUrl: "https://github.com/Maddie-The-Muffin/jp-conjugation-api"
 ---
 ## Background

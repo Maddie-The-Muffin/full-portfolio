@@ -3,7 +3,7 @@ title: "Ad Astra Consulting"
 summary: "A website built for indie game PR company Ad Astra Consulting."
 tags: ["Astro", "Tailwind CSS", "Claude Code"]
 year: 2026
-order: 2
+order: 3
 image: "../../assets/adastra.png"
 imageAlt: "An image showing the website for Ad Astra Consulting."
 liveUrl: "https://adastragamespr.com"
