@@ -7,6 +7,9 @@ order: 3
 image: "../../assets/adastra.png"
 imageAlt: "An image showing the website for Ad Astra Consulting."
 liveUrl: "https://adastragamespr.com"
+testimonial:
+  quote: "The website and logos turned out fantastic, and I'm so happy with how everything came together."
+  name: "Matthew Kwiatkowski, Founder"
 ---
 ## Background
 

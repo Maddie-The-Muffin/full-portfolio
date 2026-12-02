@@ -20,6 +20,7 @@ const webProjects = defineCollection({
     schema: (context) => projectSchema(context).extend({
         liveUrl: z.url().optional(),
         repoUrl: z.url().optional(),
+        testimonial: z.object({ quote: z.string(), name: z.string() }).optional(),
     }),
 });
 

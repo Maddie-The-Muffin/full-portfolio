@@ -18,6 +18,7 @@ const featured = await Promise.all(
 			<ProjectCard
 				title={project.data.title}
 				summary={project.data.summary}
+				testimonial={project.data.testimonial}
 				tags={project.data.tags}
 				year={project.data.year}
 				image={project.data.image ? project.data.image : undefined}
