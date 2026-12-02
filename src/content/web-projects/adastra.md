@@ -22,4 +22,4 @@ Creating the Astro components I needed (including the project cards and services
 
 ## What went wrong
 
-I can be a perfectionist, so when I present something to someone and they ask me to tweak it, the more it happens, the worse I feel. I feel as if I've let the client down by not getting it right on the first try. In the tech world, where code changes and updates need to be made all the time, revisions are something I just have to get used to.
+I did not know that text objects in Inkscape SVGs only show the chosen font if the viewer has the font installed on their device; otherwise, it displays a fallback font. Because I had the custom fonts for the logo on my computer, this issue went unnoticed until deployment. As soon as I noticed the issue on another device, I converted the text objects in the logo SVGs to paths so they would display the same across all devices.
