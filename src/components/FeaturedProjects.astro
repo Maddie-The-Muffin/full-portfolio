@@ -1,0 +1,73 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection, render } from 'astro:content';
+
+const featured = await Promise.all(
+    (await getCollection('webProjects'))
+        .sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year)
+        .filter((project) => project.data.display)
+        .map(async (entry) => ({ entry, Content: (await render(entry)).Content, hasBody: !!entry.body?.trim() }))
+        .slice(0, 3)
+);
+---
+
+<section class="featured" aria-labelledby="featured-heading">
+    <h2 id="featured-heading">Featured Projects</h2>
+    <div class="projects-grid">
+		{featured.length > 0 ? featured.map(({ entry: project, Content, hasBody }) => (
+			<ProjectCard
+				title={project.data.title}
+				summary={project.data.summary}
+				tags={project.data.tags}
+				year={project.data.year}
+				image={project.data.image ? project.data.image : undefined}
+				imageAlt={project.data.imageAlt}
+				primaryLink={project.data.liveUrl ? { label: 'Live site', url: project.data.liveUrl } : undefined}
+				secondaryLink={project.data.repoUrl ? { label: 'Code', url: project.data.repoUrl } : undefined}
+			>{hasBody && <Content />}</ProjectCard>
+		)) : (<p class="placeholder">Check back soon for updates!</p>)
+		}
+    </div>
+    <div class="cta-row">
+        <a class="btn btn-primary" href="/web-dev">See all my web work!</a>
+    </div>
+</section>
+
+<style>
+    .featured {
+        width: var(--page-content-width);
+        margin: 0 0 var(--space-5) auto;
+    }
+
+    #featured-heading {
+        text-align: center;
+    }
+
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(280px, 1fr));
+		gap: var(--space-3);
+		width: var(--page-content-width);
+		margin: 0 0 var(--space-5) auto;
+	}
+
+	.placeholder {
+		color: var(--color-text-muted);
+		text-align: center;
+	}
+
+	@media (max-width: 1170px) {
+		.projects-grid {
+			grid-template-columns: repeat(2, minmax(280px, 1fr));
+		}
+	}
+
+	@media (max-width: 860px) {
+		.projects-grid 
+		{
+			display: block;
+			width: 100%;
+			margin: 0 auto;
+		}
+	}
+</style>

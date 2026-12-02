@@ -164,6 +164,14 @@ img {
     transform: translateY(-2px);
 }
 
+.cta-row {
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-2);
+}
+
 .wavy-divider {
     display: block;
     width: 100%;
