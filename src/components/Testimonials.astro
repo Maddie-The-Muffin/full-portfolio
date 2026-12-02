@@ -1,6 +1,7 @@
 ---
 interface Testimonial {
-    quote: string;
+    // One string per paragraph
+    quote: string[];
     name: string;
     // Role and/or business, e.g. "Owner, Business Name"
     role?: string;
@@ -10,7 +11,11 @@ interface Testimonial {
 // Only add quotes you have permission to post. The section stays hidden while this list is empty.
 const testimonials: Testimonial[] = [
     {
-         quote: "I'm incredibly grateful to Madilyn Tavares for all the work she put into bringing Ad Astra Consulting to life! From the very beginning, she took the time to understand my vision and helped turn a collection of ideas into something I'm genuinely excited to share with the world. The website and logos turned out fantastic, and I'm so happy with how everything came together. Beyond the end result, Madilyn was an absolute pleasure to work with. She's talented, creative, thoughtful, and genuinely invested in the work she does. She made the whole process enjoyable, and I couldn't have asked for a better person to collaborate with on this. I'm excited to finally have Ad Astra Consulting out in the world, and I owe a huge thank-you to Madilyn for helping make that happen. I'd highly recommend checking out her work if you're looking for someone to bring your ideas to life. Thank you again, Madilyn!",
+         quote: [
+            "I'm incredibly grateful to Madilyn Tavares for all the work she put into bringing Ad Astra Consulting to life! From the very beginning, she took the time to understand my vision and helped turn a collection of ideas into something I'm genuinely excited to share with the world. The website and logos turned out fantastic, and I'm so happy with how everything came together.",
+            "Beyond the end result, Madilyn was an absolute pleasure to work with. She's talented, creative, thoughtful, and genuinely invested in the work she does. She made the whole process enjoyable, and I couldn't have asked for a better person to collaborate with on this.",
+            "I'm excited to finally have Ad Astra Consulting out in the world, and I owe a huge thank-you to Madilyn for helping make that happen. I'd highly recommend checking out her work if you're looking for someone to bring your ideas to life. Thank you again, Madilyn!",
+         ],
          name: "Matthew Kwiatkowski",
          role: "Founder and Owner of Ad Astra Consulting",
          projectUrl: "https://adastragamespr.com/",
@@ -24,7 +29,9 @@ const testimonials: Testimonial[] = [
         {testimonials.map(({ quote, name, role, projectUrl }) => (
             <figure class="testimonial postcard">
                 <blockquote>
-                    <p>&ldquo;{quote}&rdquo;</p>
+                    {quote.map((paragraph, idx) => (
+                        <p>{idx === 0 && "“"}{paragraph}{idx === quote.length - 1 && "”"}</p>
+                    ))}
                 </blockquote>
                 <figcaption>
                     <b>{name}</b>{role && `, ${role}`}
