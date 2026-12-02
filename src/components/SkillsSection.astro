@@ -1,0 +1,78 @@
+---
+interface SkillCategory {
+    name: string;
+    entries: string[];
+}
+
+const skillsList: SkillCategory[] = [
+    {
+        name: "Languages",
+        entries: ["TypeScript", "JavaScript", "SQL", "C#"],
+    },
+    {
+        name: "Frontend",
+        entries: ["React", "Next.js", "Astro", "Tailwind CSS", "HTML/CSS"]
+    },
+    {
+        name: "Backend",
+        entries: ["Node.js", "Express", "PostgreSQL", "BetterAuth"]
+    },
+    {
+        name: "Testing & Deployment",
+        entries: ["Vitest", "Vercel", "Cloudflare Pages"]
+    },
+    {
+        name: "Tools",
+        entries: ["Git & GitHub", "Command line", "Claude Code"]
+    },
+    {
+        name: "Games",
+        entries: ["Unity", "Photon Fusion (real-time multiplayer)",]
+    },
+];
+---
+
+<div class="skills-container">
+    <section class="skills postcard" aria-labelledby="skills-heading">
+        <div class="skills-inner">
+            <h2 id="skills-heading">Skills</h2>
+            <ul class="skills-list">
+                {skillsList.map((skill) => (
+                    <li>
+                        <b>{skill.name}:</b>{" "}
+                        {skill.entries.map((e, idx) =>
+                            idx === skill.entries.length - 1 ? e : e + " ・ ",
+                        )}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+</div>
+
+<style>
+    .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4);
+        align-items: center;
+        justify-content: center;
+        width: 75%;
+        margin: 0 auto;
+        padding: var(--space-4);
+    }
+
+    .skills-container {
+        width: var(--page-content-width);
+        margin: 0 0 var(--space-5) auto;
+    }
+
+    .skills-inner {
+        width: 70%;
+    }
+
+    .skills-list {
+        list-style: none;
+        padding-left: 0;
+    }
+</style>
