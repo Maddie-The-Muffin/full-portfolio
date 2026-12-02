@@ -58,6 +58,10 @@ const featured = await Promise.all(
 	}
 
 	@media (max-width: 1170px) {
+		.featured {
+			width: 100%;
+		}
+
 		.projects-grid {
 			grid-template-columns: repeat(2, minmax(280px, 1fr));
 		}
