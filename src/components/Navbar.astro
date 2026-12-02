@@ -178,6 +178,10 @@ const currentPath = Astro.url.pathname;
         color: var(--color-bg);
     }
 
+    .nav-link[aria-current='page']:focus-visible {
+        outline: 2px solid var(--color-secondary);
+    }
+
     .nav-drawer .social-links {
         flex-direction: row;
         justify-content: center;
