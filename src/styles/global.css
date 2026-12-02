@@ -63,8 +63,9 @@ h4 {
     font-family: var(--font-heading);
     font-weight: 700;
     line-height: 1.15;
-    margin: 0 0 0.5em;
+    margin: 0 auto 0.5em;
     color: var(--color-text);
+    max-width: 70svw;
 }
 
 h1 {
