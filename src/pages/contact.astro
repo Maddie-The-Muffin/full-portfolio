@@ -1,87 +1,82 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import ContactForm from '../components/ContactForm.astro';
+
+const hiringEmail = 'maddie.law19@gmail.com';
 ---
 
 <Layout title="Contact - Maddie Tavares">
 	<PageHeader
 		title="Contact"
-		lede="Got a project in mind, a question, or just want to chat? Send it my way!"
+		lede="Hiring for a team, or have a project in mind? Pick your path."
 	/>
 
-	<ContactForm />
+	<div class="paths">
+		<section class="path postcard" aria-labelledby="hiring-heading">
+			<h2 id="hiring-heading">Hiring?</h2>
+			<p>I'm open to full-time full-stack roles.</p>
+			<p class="email">
+				<span aria-hidden="true">📧</span> <a href={`mailto:${hiringEmail}`}>{hiringEmail}</a>
+			</p>
+			<ul>
+				<li><a href="https://www.linkedin.com/in/madilyn-tavares/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+				<li><a href="https://github.com/Maddie-The-Muffin" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+				<li><a href="/maddie_resume.pdf" target="_blank">Resume (PDF)</a></li>
+			</ul>
+		</section>
 
-	<section class="mail" aria-label="direct-email">
-		<p>Form not working? Email me directly at <a href="mailto:maddietavdev@gmail.com">maddietavdev@gmail.com</a></p>
-	</section>
-
-	<section class="freelance-pointer" aria-label="Freelance projects">
-		<p>Have a freelance project? See what I take on over on the <a href="/freelance">Freelance page</a>.</p>
-	</section>
-
-	<section class="elsewhere" aria-label="Find me elsewhere">
-		<p>You can also find me on:</p>
-		<ul>
-			<li><a href="https://github.com/Maddie-The-Muffin" target="_blank" referrerpolicy="no-referrer">GitHub</a></li>
-			<li><a href="https://www.linkedin.com/in/madilyn-tavares/" target="_blank" referrerpolicy="no-referrer">LinkedIn</a></li>
-		</ul>
-	</section>
+		<section class="path postcard" aria-labelledby="freelance-heading">
+			<h2 id="freelance-heading">Freelance project?</h2>
+			<p>Head to the Freelance page to see what I take on and send me the details.</p>
+			<div class="cta-row">
+				<a class="btn btn-primary" href="/freelance">Go to the Freelance page</a>
+			</div>
+		</section>
+	</div>
 </Layout>
 
 <style>
-	.freelance-pointer {
+	.paths {
 		width: var(--page-content-width);
-		margin: var(--space-2) 0 0 auto;
+		margin: 0 0 var(--space-4) auto;
+		padding: 0 var(--space-4);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+		gap: var(--space-3);
 		text-align: center;
 	}
 
-	.freelance-pointer p {
-		width: 70%;
-		margin: 0 auto var(--space-1) auto;
+	.path {
+		padding: var(--space-3);
 	}
 
-	.mail {
-		width: var(--page-content-width);
-		margin: var(--space-2) 0 0 auto;
-		text-align: center;
+	.path h2 {
+		font-size: 1.8rem;
 	}
 
-	.mail p {
-		width: 70%;
-		margin: 0 auto var(--space-1) auto;
+	.email {
+		overflow-wrap: anywhere;
 	}
 
-	.elsewhere {
-		width: var(--page-content-width);
-		margin: var(--space-1) 0 0 auto;
-		text-align: center;
-	}
-
-	.elsewhere ul {
+	.path ul {
 		list-style: none;
 		display: flex;
-		gap: 1.5em;
+		flex-wrap: wrap;
+		gap: 0.5em 1.5em;
 		justify-content: center;
+		margin: 0;
 		padding: 0;
 	}
 
-	.elsewhere a {
+	.path a:not(.btn) {
 		font-weight: 700;
 	}
 
-	.noshow {
-		display: none;
-	}
-
 	@media (max-width: 860px) {
-		.freelance-pointer, .elsewhere, .mail {
+		.paths {
 			width: 100%;
-			margin: 0 auto;
-		}
-
-		.freelance-pointer p, .mail p {
-			width: 90%;
+			margin: 0 auto var(--space-4);
+			padding: 0 var(--space-2);
 		}
 	}
 </style>
