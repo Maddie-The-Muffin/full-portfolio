@@ -3,7 +3,7 @@ title: "This very site!"
 summary: "A website/portfolio built by yours truly."
 tags: ["Astro.js", "CSS", "Claude Code"]
 year: 2026
-order: 5
+order: 6
 image: "../../assets/maddie-portfolio.png"
 imageAlt: "A thumbnail of the home page from this very site!"
 liveUrl: "https://www.maddietavares.dev/"
